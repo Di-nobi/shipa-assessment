@@ -32,7 +32,7 @@ For every event, the algorithm checks whether its ID has already been processed.
 Clone the repository:
 
 ```bash
-git clone <repository-url>
+git clone https://github.com/Di-nobi/shipa-assessment.git
 cd shipment-tracker
 ```
 
