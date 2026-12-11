@@ -5,6 +5,11 @@ interface ScanEvent {
   time: string;
 }
 
+function timeToMinutes(time: string): number { //function for converting to minutes
+  const [hours, minutes] = time.split(":").map(Number);
+  return hours * 60 + minutes;
+}
+
 function getLatestShipmentStatuses(
   events: ScanEvent[]
 ): Record<string, string> {
@@ -24,7 +29,7 @@ function getLatestShipmentStatuses(
     const current = latestEvents.get(event.shipmentId);
 
     // Keep only the latest event for each shipment
-    if (!current || Date.parse(event.time) > Date.parse(current.time)) {
+    if (!current || timeToMinutes(event.time) > timeToMinutes(current.time)) {
       latestEvents.set(event.shipmentId, event);
     }
   }
